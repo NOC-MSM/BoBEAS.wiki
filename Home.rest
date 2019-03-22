@@ -53,12 +53,18 @@ Run master script::
 
 
 
-Next build the domain_cfg.nc file::
+Next build the ``domain_cfg.nc`` file::
 
   cd BoBEAS/SCRIPTS
   . ./make_domain_cfg.sh
 
-
-Preps for a build in::
+Gets built in::
 
   /work/n01/n01/$USER/NEMO/trunk_NEMOGCM_r8395/TOOLS/DOMAINcfg
+
+
+PyNEMO tidal forcing::
+
+  /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./setup_python_tide.sh 
+
+**IN PROGRESS**
