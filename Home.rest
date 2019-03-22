@@ -21,8 +21,9 @@ Run master script::
   cd BoBEAS/SCRIPTS
   . main1.sh
 
+::
 
-``less main1.sh``::
+ less main1.sh
  
  echo "Making Paths"
  . ./make_paths.sh                                 > main_output.txt 2>&1
@@ -49,3 +50,15 @@ Run master script::
  echo "We stop here. Inspect bathy_meter.nc in "
  $DOMAIN
  echo "Before continuing to make domain_cfg.nc in the next step."
+
+
+
+Next build the domain_cfg.nc file::
+
+  cd BoBEAS/SCRIPTS
+  . ./make_domain_cfg.sh
+
+
+Preps for a build in::
+
+  /work/n01/n01/$USER/NEMO/trunk_NEMOGCM_r8395/TOOLS/DOMAINcfg
