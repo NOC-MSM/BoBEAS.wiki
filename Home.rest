@@ -67,4 +67,12 @@ PyNEMO tidal forcing::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./setup_python_tide.sh 
 
-**IN PROGRESS**
+Copy tidal forcing script and nameless from Ash. Submit job::
+
+  cd /work/n01/n01/jelt/INDIAN_OCEAN_AUTO/TIDAL_FORCING
+  rsync -u  /work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/TIDAL_FORCING/run_script.pbs .
+  rsync -u  /work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/TIDAL_FORCING/namelist.bdy .
+  sub run_script.pbs
+
+**PENDING** NOT CONVINCED I'VE GOT THE DIR STRUCTURE RIGHT FOR THIS TO WORK. 
+
