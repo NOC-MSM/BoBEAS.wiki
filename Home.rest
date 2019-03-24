@@ -16,6 +16,9 @@ Get Git Repo::
 
   git clone https://github.com/NOC-MSM/BoBEAS.git
 
+Generate domain_cdf.nc file
+===========================
+
 Run master script::
 
   cd BoBEAS/SCRIPTS
@@ -63,6 +66,9 @@ Gets built in::
   /work/n01/n01/$USER/NEMO/trunk_NEMOGCM_r8395/TOOLS/DOMAINcfg
 
 
+Generate tidal boundary forcing
+===============================
+
 PyNEMO tidal forcing::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./setup_python_tide.sh 
@@ -75,4 +81,3 @@ Copy tidal forcing script and nameless from Ash. Submit job::
   sub run_script.pbs
 
 **PENDING** NOT CONVINCED I'VE GOT THE DIR STRUCTURE RIGHT FOR THIS TO WORK. 
-
