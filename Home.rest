@@ -84,8 +84,14 @@ Generate Surface forcing
 
 Go to livljobs6 :(
 
-cd /work/ashbre/SURFACE_FORCING
+Copy the py and sh files from ``/work/ashbre/SURFACE_FORCING`` to somewhere with space::
 
-. ./make_SBC.sh
+ cp /work/ashbre/SURFACE_FORCING/*py /scratch/jelt/BoBEAS/.
+ cp /work/ashbre/SURFACE_FORCING/*sh /scratch/jelt/BoBEAS/.
+
+Run::
+
+ cd /scratch/jelt/BoBEAS/
+ . ./make_SBC.sh
 
 This will create a "FORCING" directory which you must copy into your NEMO run directory.
