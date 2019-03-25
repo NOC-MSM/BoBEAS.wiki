@@ -78,3 +78,14 @@ Copy in relevant data and namelist files and execute pynemo to build tides::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh
 
+
+Generate Surface forcing
+========================
+
+Go to livljobs :(
+
+cd /work/ashbre/SURFACE_FORCING
+
+. make_SBC.sh
+
+This will create a "FORCING" directory which you must copy into your NEMO run directory.
