@@ -69,15 +69,16 @@ Gets built in::
 Generate tidal boundary forcing
 ===============================
 
-PyNEMO tidal forcing::
+PyNEMO tidal forcing. First build pynemo::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./setup_python_tide.sh 
 
-Copy tidal forcing script and nameless from Ash. Submit job::
+Execute pynemo::
 
-  cd /work/n01/n01/jelt/INDIAN_OCEAN_AUTO/TIDAL_FORCING
-  rsync -u  /work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/TIDAL_FORCING/run_script.pbs .
-  rsync -u  /work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/TIDAL_FORCING/namelist.bdy .
-  sub run_script.pbs
+  /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh 
 
-**PENDING** NOT CONVINCED I'VE GOT THE DIR STRUCTURE RIGHT FOR THIS TO WORK. 
+
+HOWEVER NEED TO ADD module load anaconda to run_script.pbs before source activate::
+
+ module load anaconda/2.2.0-python2
+ source activate nrct_tide
