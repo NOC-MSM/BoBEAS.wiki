@@ -76,5 +76,5 @@ PyNEMO tidal forcing. First build pynemo for tides::
 
 Copy in relevant data and namelist files and execute pynemo to build tides::
 
-  /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh 
+  /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh
 
