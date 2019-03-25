@@ -65,20 +65,16 @@ Gets built in::
 
   /work/n01/n01/$USER/NEMO/trunk_NEMOGCM_r8395/TOOLS/DOMAINcfg
 
+and stores files in "/work/n01/n01/$USER/$CONFIG/DOMAIN"
 
 Generate tidal boundary forcing
 ===============================
 
-PyNEMO tidal forcing. First build pynemo::
+PyNEMO tidal forcing. First build pynemo for tides::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./setup_python_tide.sh 
 
-Execute pynemo::
+Copy in relevant data and namelist files and execute pynemo to build tides::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh 
 
-
-HOWEVER NEED TO ADD module load anaconda to run_script.pbs before source activate::
-
- module load anaconda/2.2.0-python2
- source activate nrct_tide
