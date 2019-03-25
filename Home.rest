@@ -54,7 +54,10 @@ Run master script::
  $DOMAIN
  echo "Before continuing to make domain_cfg.nc in the next step."
 
+IMPORTANT
+=========
 
+Note for BoBEAS we want to remove redundant water connected to the eastern boundary. Unfortunately, I only have a matlab script, which can be found in /work/ashbre/INDIAN_OCEAN/bathymetry_fill.m - place your bathymetry and this function in the same directory and execute. Hopefully someone clever can make it a python script.
 
 Next build the ``domain_cfg.nc`` file::
 
@@ -101,3 +104,10 @@ Run::
 This will create a "FORCING" directory which you must copy into your CONFIG directory. e.g.::
 
  scp -r FORCING jelt@login.archer.ac.uk:/work/n01/n01/jelt/INDIAN_OCEAN_AUTO/SURFACE_FORCING/
+
+Go back to archer :)
+
+Run::
+
+. ./make_SBC_weights.sh
+
