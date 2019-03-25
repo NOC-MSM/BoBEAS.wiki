@@ -94,4 +94,6 @@ Run::
  cd /scratch/jelt/BoBEAS/
  . ./make_SBC.sh
 
-This will create a "FORCING" directory which you must copy into your NEMO run directory.
+This will create a "FORCING" directory which you must copy into your CONFIG directory. e.g.
+
+scp -r FORCING jelt@login.archer.ac.uk:/work/n01/n01/jelt/INDIAN_OCEAN_AUTO/SURFACE_FORCING/
