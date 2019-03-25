@@ -82,7 +82,7 @@ Copy in relevant data and namelist files and execute pynemo to build tides::
 Generate Surface forcing
 ========================
 
-Go to livljobs :(
+Go to livljobs6 :(
 
 cd /work/ashbre/SURFACE_FORCING
 
