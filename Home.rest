@@ -1,5 +1,5 @@
 ==============================================================================
-Setting up a Bay of Bengal and East Arabian Sea (BoBEAS) NEMO v4 configuration
+Setting up a Bay of Bengal and East Arabian Sea (BoBEAS) NEMO (pre)v4 configuration
 ==============================================================================
 
 Machines: ARCHER
