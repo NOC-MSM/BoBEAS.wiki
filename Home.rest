@@ -130,7 +130,7 @@ The ingredients needed for this are:
 
 domain_cfg.nc     % From your NEMO grid
 Temp_16_0000.nc   % Temperature from parent data - /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/TEMP16_dir/JAN/Temp_16_0000.nc
-Sal_16_0000.nc    % Salinity from parent data
+Sal_16_0000.nc    % Salinity from parent data -
  /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/SAL16_dir/JAN/Sal_16_0000.nc
 
 For programmes to run are: % see /projectsa/NEMO/ash/NEMO_INDIA/INITIAL_CONDITION
