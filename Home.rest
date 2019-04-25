@@ -107,12 +107,38 @@ This will create a "FORCING" directory which you must copy into your CONFIG dire
 
 Go back to archer :)
 
-Run::
+Run:: 
 
+(e.g.) cd /work/n01/n01/jelt/INDIAN_OCEAN_AUTO/
 . ./make_SBC_weights.sh
 
+This will generate bilin and bicubic weights
 
-Generate Initial Conditions
-===========================
+Generate Initial Conditions and Open Boundary Conditions
+========================================================
 
+I couldn't get a stable initial condition or open boundary conditions using tools on archer. Unfortunately, I wrote my own Matlab scripts to generate these files. However, ICs and OBCs should be consistent with each other, so it was worth rewriting generating scripts.
 
+The parent data can be found in 
+
+/projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/*_dir
+
+Initial Conditions
+==================
+
+The ingredients needed for this are:
+
+domain_cfg.nc     % From your NEMO grid
+Temp_16_0000.nc   % Temperature from parent data - /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/TEMP16_dir/JAN/Temp_16_0000.nc
+Sal_16_0000.nc    % Salinity from parent data
+ /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/SAL16_dir/JAN/Sal_16_0000.nc
+
+For programmes to run are: % see /projectsa/NEMO/ash/NEMO_INDIA/INITIAL_CONDITION
+
+nemo_IC_temperature.m
+nemo_IC_salinity.m
+
+This will pop out initial condition files. 
+
+Open Boundary Conditions
+========================
