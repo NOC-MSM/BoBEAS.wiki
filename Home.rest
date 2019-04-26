@@ -253,27 +253,49 @@ Running NEMO
 To run NEMO, I have the following files in my run directory, which you can find in /work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/RUN_DIRECTORY/INDIAN_OCEAN_AUTO
 
 iodef.xml
+
 file_def_nemo.xml
+
 file_def_nemo-opa.xml
+
 field_def_nemo-pisces.xml
+
 field_def_nemo-opa.xml
+
 field_def_nemo-lim.xml
+
 domain_def_nemo.xml
+
 context_nemo.xml
+
 opa
+
 xios_server.exe
+
 coordinates.nc
+
 bathy_meter.nc
+
 domain_cfg.nc
+
 coordinates.bdy.nc
+
 river_test.nc
+
 namelist_ref
+
 namelist_cfg
+
 run_script.pbs
+
 fluxes/
+
 ICS/
+
 TIDES/
+
 OBC/
+
 restarts/
 
 Inside fluxes:
@@ -293,6 +315,8 @@ INDIAN_bdytide_rotT*
 Inside OBC:
 
 INDIAN_bdy_*
+
+Inside restarts: Empty, but it will crash if you don't have this directory!
 
 
 Once you have your ingredients in this directory: 
