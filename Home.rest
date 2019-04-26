@@ -80,6 +80,7 @@ PyNEMO tidal forcing. First build pynemo for tides::
 Make a couple of edits to make it use the FES dataset:
 
 tide_src = 'FES' # Implemented alternative tidal source dataset.
+
 #tide_src = 'TPXO' # Implemented alternative tidal source dataset.
 
 in ~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tide/nemo_bdy_tide3.py
