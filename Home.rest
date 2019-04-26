@@ -119,10 +119,12 @@ Generate Surface forcing
 
 Go to livljobs6 :(
 
-Copy the py and sh files from `/work/ashbre/SURFACE_FORCING` to somewhere with space::
+Copy the appropriate .py and .sh files from `BoBEAS/SCRIPTS/` to somewhere with space::
 
- cp /work/ashbre/SURFACE_FORCING/*py /scratch/jelt/BoBEAS/.
- cp /work/ashbre/SURFACE_FORCING/*sh /scratch/jelt/BoBEAS/.
+ cp BoBEAS/SCRIPTS/Generate_NEMO_Forcing.py /scratch/jelt/BoBEAS/.
+ cp BoBEAS/SCRIPTS/python_mask.py /scratch/jelt/BoBEAS/.
+ cp BoBEAS/SCRIPTS/make_SBC_weights.sh /scratch/jelt/BoBEAS/.
+ cp BoBEAS/SCRIPTS/make_SBC.sh /scratch/jelt/BoBEAS/.
 
 Run::
 
@@ -143,7 +145,7 @@ Go back to archer :)
 Run (e.g.):: 
 
   cd /work/n01/n01/jelt/INDIAN_OCEAN_AUTO/
-  . ./make_SBC_weights.sh
+  . /scratch/jelt/BoBEAS/make_SBC_weights.sh
 
 This will generate bilin and bicubic weights
 
