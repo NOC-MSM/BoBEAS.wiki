@@ -57,7 +57,7 @@ Run master script::
 IMPORTANT
 =========
 
-Note for BoBEAS we want to remove redundant water connected to the eastern boundary. Unfortunately, I only have a matlab script, which can be found in /work/ashbre/INDIAN_OCEAN/bathymetry_fill.m - place your bathymetry and this function in the same directory and execute twice. Hopefully someone clever can make it a python script. Put the updated bathy_meter.nc back into the ./DOMAIN/ directory on archer.
+Note for BoBEAS we want to remove redundant water connected to the eastern boundary. Unfortunately, I only have a matlab script, which can be found in `BoBEAS/SCRIPTS/bathymetry_fill.m` - place your bathymetry and this function in the same directory and execute twice. Hopefully someone clever can make it a python script. Put the updated bathy_meter.nc back into the ./DOMAIN/ directory on archer.
 
 Next build the ``domain_cfg.nc`` file::
 
@@ -68,7 +68,7 @@ Gets built in::
 
   /work/n01/n01/$USER/NEMO/trunk_NEMOGCM_r8395/TOOLS/DOMAINcfg
 
-and stores files in "/work/n01/n01/$USER/$CONFIG/DOMAIN"
+and stores files in `/work/n01/n01/$USER/$CONFIG/DOMAIN`
 
 Generate tidal boundary forcing
 ===============================
@@ -105,7 +105,7 @@ Copy in relevant data and namelist files and execute pynemo to build tides::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh
 
-This pops out::
+This generates files::
 
   INDIAN_bdytide_rotT*
   coordinates.bdy.nc
@@ -119,7 +119,7 @@ Generate Surface forcing
 
 Go to livljobs6 :(
 
-Copy the py and sh files from ``/work/ashbre/SURFACE_FORCING`` to somewhere with space::
+Copy the py and sh files from `/work/ashbre/SURFACE_FORCING` to somewhere with space::
 
  cp /work/ashbre/SURFACE_FORCING/*py /scratch/jelt/BoBEAS/.
  cp /work/ashbre/SURFACE_FORCING/*sh /scratch/jelt/BoBEAS/.
