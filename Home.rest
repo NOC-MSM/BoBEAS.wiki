@@ -86,11 +86,17 @@ in ~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pyne
 
              print '/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/ocean_tide_extrapolated//' +con.lower()+ '.nc'
              ## load in the data
+
              #self.Z_dataset = Dataset('/work/thopri/Global_Tide_Model/FES_NetCDFs/' +con.lower()+ '_Z.nc')
+
              #self.U_dataset = Dataset('/work/thopri/Global_Tide_Model/FES_NetCDFs/' +con.lower()+ '_U.nc')
+
              #self.V_dataset = Dataset('/work/thopri/Global_Tide_Model/FES_NetCDFs/' +con.lower()+ '_V.nc')
+
              self.Z_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/ocean_tide_extrapolated/' +con.lower()+ '.nc')
+
              self.U_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/eastward_velocity/' +con.lower()+ '.nc')
+
              self.V_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/northward_velocity/' +con.lower()+ '.nc')
 
 in ~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tidefes_extract_HC.py
