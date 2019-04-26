@@ -77,13 +77,12 @@ PyNEMO tidal forcing. First build pynemo for tides::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./setup_python_tide.sh 
 
-Make a couple of edits to make it use the FES dataset:
+Make a couple of edits to make it use the FES dataset::
 
-tide_src = 'FES' # Implemented alternative tidal source dataset.
+  tide_src = 'FES' # Implemented alternative tidal source dataset.
+  #tide_src = 'TPXO' # Implemented alternative tidal source dataset.
 
-#tide_src = 'TPXO' # Implemented alternative tidal source dataset.
-
-in ~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tide/nemo_bdy_tide3.py
+in `~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tide/nemo_bdy_tide3.py` ::
 
              print '/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/ocean_tide_extrapolated//' +con.lower()+ '.nc'
              ## load in the data
@@ -100,16 +99,16 @@ in ~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pyne
 
              self.V_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/northward_velocity/' +con.lower()+ '.nc')
 
-in ~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tidefes_extract_HC.py
+in `~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tidefes_extract_HC.py`
 
 Copy in relevant data and namelist files and execute pynemo to build tides::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh
 
-This pops out:
+This pops out::
 
-INDIAN_bdytide_rotT*
-coordinates.bdy.nc
+  INDIAN_bdytide_rotT*
+  coordinates.bdy.nc
 
 *NB Had some issues with PYTHONPATH pointing to the correct place. Things were redefined in ``~/.condarc``. So moved that file somewhere safe for the time being*
 
@@ -130,227 +129,223 @@ Run::
  cd /scratch/jelt/BoBEAS/
  . ./make_SBC.sh
 
-This pops out:
+This pops out files::
 
-ERA5*
+  ERA5*
 
 
 This will create a "FORCING" directory which you must copy into your CONFIG directory. e.g.::
 
- scp -r FORCING jelt@login.archer.ac.uk:/work/n01/n01/jelt/INDIAN_OCEAN_AUTO/SURFACE_FORCING/
+  scp -r FORCING jelt@login.archer.ac.uk:/work/n01/n01/jelt/INDIAN_OCEAN_AUTO/SURFACE_FORCING/
 
 Go back to archer :)
 
-Run:: 
+Run (e.g.):: 
 
-(e.g.) cd /work/n01/n01/jelt/INDIAN_OCEAN_AUTO/
-. ./make_SBC_weights.sh
+  cd /work/n01/n01/jelt/INDIAN_OCEAN_AUTO/
+  . ./make_SBC_weights.sh
 
 This will generate bilin and bicubic weights
 
-This pops out:
+This pops out files::
 
-weights*
+  weights*
 
 
 
 Generate Initial Conditions and Open Boundary Conditions
 ========================================================
 
-I couldn't get a stable initial condition or open boundary conditions using tools on archer. Unfortunately, I wrote my own Matlab scripts to generate these files. However, ICs and OBCs should be consistent with each other, so it was worth rewriting generating scripts.
+I couldn't get a stable initial condition or open boundary conditions using python tools on archer. I resorted to Matlab scripts to generate these files. However, ICs and OBCs should be consistent with each other, so it was worth rewriting generating scripts.
 
-The parent data can be found in 
+The parent data (Met Office 1/12 degree global ocean) can be found in::
 
-/projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/*_dir
+  /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/*_dir
+
+And was downloaded from the COPERNICUS service.
 
 Initial Conditions
 ==================
 
-The ingredients needed for this are:
+The ingredients needed for this are::
 
-domain_cfg.nc     % From your NEMO grid
+  domain_cfg.nc     % From your NEMO grid
 
-Temp_16_0000.nc   % Temperature from parent data -
- /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/TEMP16_dir/JAN/Temp_16_0000.nc
-Sal_16_0000.nc    % Salinity from parent data -
- /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/SAL16_dir/JAN/Sal_16_0000.nc
+  Temp_16_0000.nc   % Temperature from parent data - e.g. /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/TEMP16_dir/JAN/Temp_16_0000.nc
+  Sal_16_0000.nc    % Salinity from parent data - e.g. /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/SAL16_dir/JAN/Sal_16_0000.nc
 
-The programmes to run are: % see /projectsa/NEMO/ash/NEMO_INDIA/INITIAL_CONDITION
+The programmes to run are: % see BoBEAS/SCRIPTS ::
 
-nemo_IC_temperature.m
+  nemo_IC_temperature.m
 
-nemo_IC_salinity.m
+  nemo_IC_salinity.m
 
-This will pop out initial condition files:
+This will generate initial condition files::
 
-initcd_votemper.nc
+  initcd_votemper.nc
 
-initcd_vosaline.nc
+  initcd_vosaline.nc
 
 Open Boundary Conditions
 ========================
 
-The ingredients for this are:
+The required inputs for this are::
 
-coordinates.bdy.nc % Which is produced when you make generate tidal forcing
+  coordinates.bdy.nc % Which is produced when you make generate tidal forcing
 
-domain_cfg.nc      
+  domain_cfg.nc      
 
-bathy_meter.nc
+  bathy_meter.nc
 
-Parent data
+Along with the Parent data and matlab execution scripts which must all be copied into a common directory
 
-Matlab scripts
+The parent data used are 2 years of daily fields from the COPERNICUS service structured into yearly directories, by variable, as follows::
 
-Put all of these in a direc
+  SAL16_dir
+  SAL17_dir
+  SSH16_dir
+  SSH17_dir
+  TEMP16_dir
+  TEMP17_dir
+  U016_dir
+  U017_dir
+  V016_dir
+  V017_dir
 
-Parent data: 
+In each directory exists monthly subdirectories::
 
-I use 2 years of daily Copernicus data and the structure is like this:
+  JAN
+  FEB
+  ...
+  DEC
 
-SAL16_dir
-SAL17_dir
-SSH16_dir
-SSH17_dir
-TEMP16_dir
-TEMP17_dir
-U016_dir
-U017_dir
-V016_dir
-V017_dir
+Then inside each of these is a separate file for each day. e.g.::
 
-the subdirectory to each of these is:
-
-JAN
-FEB
-...
-DEC
-
-and inside each of these is a separate file for each day. e.g.
-
-Sal_16_0000.nc
-Sal_16_0001.nc
-...
-Sal_16_0031.nc
+  Sal_16_0000.nc
+  Sal_16_0001.nc
+  ...
+  Sal_16_0031.nc
 
 This format makes it somewhat easier to process with the Matlab parallel toolbox.
 
-Matlab scripts: % see /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING
+In addition to the parent data and inputs files a number of matlab scripts are used (in sequence), being executed from within the appropriate parent data directory % see `BoBEAS/SCRIPTS` ::
 
-obc_Sal.m
-obc_U.m
-obc_V.m
-obc_Temp.m
-obc_SSH.m
-COPERNICUS_INTERP.sh
-COPERNICUS_INTERP_SSH.sh
+  obc_Sal.m
+  obc_U.m
+  obc_V.m
+  obc_Temp.m
+  obc_SSH.m
+  COPERNICUS_INTERP.sh
+  COPERNICUS_INTERP_SSH.sh
 
-For each programme except the COPERNICUS* ones, change the following two lines for which year you want to process, e.g.
+For each programme except the COPERNICUS* ones, change the following two lines for which year you want to process, e.g.::
 
-Input_directory='SAL17_dir';    % Input file directory
-year = '2017';                  % e.g. 'INDIAN_bdy_SAL_y2017...'
+  Input_directory='SAL17_dir';    % Input file directory
+  year = '2017';                  % e.g. 'INDIAN_bdy_SAL_y2017...'
 
-This takes a loooong as the interpolation is expensive.
+This takes a loooong time as the interpolation is expensive.
 
-This pops out (12 x 5) files per year:
+This generates (12 x 5) files per year of the form::
 
-INDIAN_bdy_*
+  INDIAN_bdy_*
 
 
 
 Rivers
 ======
 
-The ingredients for this are:
+The ingredients for this are::
 
-coordinates.nc
-bathy_meter.nc
-river_maker.m
-Coast_finder.m
-coastal-stns-Vol-monthly.updated-oct2007.nc
+  coordinates.nc
+  bathy_meter.nc
+  BoBEAS/SCRIPTS/river_maker.m
+  BoBEAS/SCRIPTS/Coast_finder.m
+  coastal-stns-Vol-monthly.updated-oct2007.nc
 
-The last file is in /projectsa/NEMO/ash/NEMO_INDIA/RIVERS/ash_nrct/rivers/DATA/
+The last file is in `/projectsa/NEMO/ash/NEMO_INDIA/RIVERS/ash_nrct/rivers/DATA/`
 
-run river_maker.m making sure it can see your coordinates.nc bathy_meter.nc coastal-stns-Vol-monthly.updated-oct2007.nc and that Coast_finder.m is in the same directory.
+Run `river_maker.m` making sure it can see your `coordinates.nc bathy_meter.nc coastal-stns-Vol-monthly.updated-oct2007.nc` and that `Coast_finder.m` is in the same directory.
 
-this pops out:
+this generates::
 
-river_test.nc
+  river_test.nc
 
 
 Running NEMO
 ============
 
-To run NEMO, I have the following files in my run directory, which you can find in /work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/RUN_DIRECTORY/INDIAN_OCEAN_AUTO
+To run NEMO, I have the following files in my run directory, which you can find in e.g.
+`/work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/RUN_DIRECTORY/INDIAN_OCEAN_AUTO`::
 
-iodef.xml
+  file_def_nemo.xml
 
-file_def_nemo.xml
+  file_def_nemo-opa.xml
 
-file_def_nemo-opa.xml
+  field_def_nemo-pisces.xml
 
-field_def_nemo-pisces.xml
+  field_def_nemo-opa.xml
 
-field_def_nemo-opa.xml
+  field_def_nemo-lim.xml
 
-field_def_nemo-lim.xml
+  domain_def_nemo.xml
 
-domain_def_nemo.xml
+  context_nemo.xml
 
-context_nemo.xml
+  opa
 
-opa
+  xios_server.exe
 
-xios_server.exe
+  coordinates.nc
 
-coordinates.nc
+  bathy_meter.nc
 
-bathy_meter.nc
+  domain_cfg.nc
 
-domain_cfg.nc
+  coordinates.bdy.nc
 
-coordinates.bdy.nc
+  river_test.nc
 
-river_test.nc
+  namelist_ref % from `BoBEAS/NAMELISTS_AND_FORTRAN_FILES/`
 
-namelist_ref
+  namelist_cfg % from `BoBEAS/NAMELISTS_AND_FORTRAN_FILES/`
 
-namelist_cfg
+  run_script.pbs % from `BoBEAS/NAMELISTS_AND_FORTRAN_FILES/TIDES/`
 
-run_script.pbs
+  fluxes/
 
-fluxes/
+  ICS/
 
-ICS/
+  TIDES/
 
-TIDES/
+  OBC/
 
-OBC/
+  restarts/
 
-restarts/
+Inside fluxes::
 
-Inside fluxes:
+  ERA5*
+ 
+  weights*
 
-ERA5*
-weights*
+Inside ICS::
 
-Inside ICS:
+  initcd_votemper.nc
 
-initcd_votemper.nc
-initcd_vosaline.nc
+  initcd_vosaline.nc
 
-Inside TIDES:
+Inside TIDES::
 
-INDIAN_bdytide_rotT*
+  INDIAN_bdytide_rotT*
 
-Inside OBC:
+Inside OBC::
 
-INDIAN_bdy_*
+  INDIAN_bdy_*
 
 Inside restarts: Empty, but it will crash if you don't have this directory!
 
 
-Once you have your ingredients in this directory: 
-qsub run_script.pbs
+Once you have your ingredients in this directory::
+
+  qsub run_script.pbs
 
 and cross your fingers!
