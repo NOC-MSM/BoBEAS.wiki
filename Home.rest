@@ -57,7 +57,7 @@ Run master script::
 IMPORTANT
 =========
 
-Note for BoBEAS we want to remove redundant water connected to the eastern boundary. Unfortunately, I only have a matlab script, which can be found in /work/ashbre/INDIAN_OCEAN/bathymetry_fill.m - place your bathymetry and this function in the same directory and execute. Hopefully someone clever can make it a python script.
+Note for BoBEAS we want to remove redundant water connected to the eastern boundary. Unfortunately, I only have a matlab script, which can be found in /work/ashbre/INDIAN_OCEAN/bathymetry_fill.m - place your bathymetry and this function in the same directory and execute twice. Hopefully someone clever can make it a python script. Put the updated bathy_meter.nc back into the ./DOMAIN/ directory on archer.
 
 Next build the ``domain_cfg.nc`` file::
 
@@ -76,6 +76,24 @@ Generate tidal boundary forcing
 PyNEMO tidal forcing. First build pynemo for tides::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./setup_python_tide.sh 
+
+Make a couple of edits to make it use the FES dataset:
+
+tide_src = 'FES' # Implemented alternative tidal source dataset.
+#tide_src = 'TPXO' # Implemented alternative tidal source dataset.
+
+in ~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tide/nemo_bdy_tide3.py
+
+             print '/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/ocean_tide_extrapolated//' +con.lower()+ '.nc'
+             ## load in the data
+             #self.Z_dataset = Dataset('/work/thopri/Global_Tide_Model/FES_NetCDFs/' +con.lower()+ '_Z.nc')
+             #self.U_dataset = Dataset('/work/thopri/Global_Tide_Model/FES_NetCDFs/' +con.lower()+ '_U.nc')
+             #self.V_dataset = Dataset('/work/thopri/Global_Tide_Model/FES_NetCDFs/' +con.lower()+ '_V.nc')
+             self.Z_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/ocean_tide_extrapolated/' +con.lower()+ '.nc')
+             self.U_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/eastward_velocity/' +con.lower()+ '.nc')
+             self.V_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/northward_velocity/' +con.lower()+ '.nc')
+
+in ~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tidefes_extract_HC.py
 
 Copy in relevant data and namelist files and execute pynemo to build tides::
 
