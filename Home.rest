@@ -173,8 +173,13 @@ Open Boundary Conditions
 
 The ingredients for this are:
 
+coordinates.bdy.nc % Which is produced when you make generate tidal forcing
+domain_cfg.nc      
+bathy_meter.nc
 Parent data
 Matlab scripts
+
+Put all of these in a direc
 
 Parent data: 
 
@@ -214,8 +219,10 @@ obc_U.m
 obc_V.m
 obc_Temp.m
 obc_SSH.m
+COPERNICUS_INTERP.sh
+COPERNICUS_INTERP_SSH.sh
 
-For each programme, change the following two lines for which year you want to process, e.g.
+For each programme except the COPERNICUS* ones, change the following two lines for which year you want to process, e.g.
 
 Input_directory='SAL17_dir';    % Input file directory
 year = '2017';                  % e.g. 'INDIAN_bdy_SAL_y2017...'
