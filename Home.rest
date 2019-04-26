@@ -231,3 +231,17 @@ This takes a loooong as the interpolation is expensive.
 
 
 
+Rivers
+======
+
+The ingredients for this are:
+
+coordinates.nc
+bathy_meter.nc
+river_maker.m
+Coast_finder.m
+coastal-stns-Vol-monthly.updated-oct2007.nc
+
+The last file is in /projectsa/NEMO/ash/NEMO_INDIA/RIVERS/ash_nrct/rivers/DATA/
+
+run river_maker.m making sure it can see your coordinates.nc bathy_meter.nc coastal-stns-Vol-monthly.updated-oct2007.nc and that Coast_finder.m is in the same directory.
