@@ -245,3 +245,57 @@ coastal-stns-Vol-monthly.updated-oct2007.nc
 The last file is in /projectsa/NEMO/ash/NEMO_INDIA/RIVERS/ash_nrct/rivers/DATA/
 
 run river_maker.m making sure it can see your coordinates.nc bathy_meter.nc coastal-stns-Vol-monthly.updated-oct2007.nc and that Coast_finder.m is in the same directory.
+
+
+Running NEMO
+============
+
+To run NEMO, I have the following files in my run directory, which you can find in /work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/RUN_DIRECTORY/INDIAN_OCEAN_AUTO
+
+iodef.xml
+file_def_nemo.xml
+file_def_nemo-opa.xml
+field_def_nemo-pisces.xml
+field_def_nemo-opa.xml
+field_def_nemo-lim.xml
+domain_def_nemo.xml
+context_nemo.xml
+opa
+xios_server.exe
+coordinates.nc
+bathy_meter.nc
+domain_cfg.nc
+coordinates.bdy.nc
+river_test.nc
+namelist_ref
+namelist_cfg
+run_script.pbs
+fluxes/
+ICS/
+TIDES/
+OBC/
+restarts/
+
+Inside fluxes:
+
+ERA5*
+weights*
+
+Inside ICS:
+
+initcd_votemper.nc
+initcd_vosaline.nc
+
+Inside TIDES:
+
+INDIAN_bdytide_rotT*
+
+Inside OBC:
+
+INDIAN_bdy_*
+
+
+Once you have your ingredients in this directory: 
+qsub run_script.pbs
+
+and cross your fingers!
