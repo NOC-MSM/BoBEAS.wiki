@@ -106,6 +106,10 @@ Copy in relevant data and namelist files and execute pynemo to build tides::
 
   /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh
 
+This pops out:
+
+INDIAN_bdytide_rotT*
+coordinates.bdy.nc
 
 *NB Had some issues with PYTHONPATH pointing to the correct place. Things were redefined in ``~/.condarc``. So moved that file somewhere safe for the time being*
 
@@ -126,6 +130,11 @@ Run::
  cd /scratch/jelt/BoBEAS/
  . ./make_SBC.sh
 
+This pops out:
+
+ERA5*
+
+
 This will create a "FORCING" directory which you must copy into your CONFIG directory. e.g.::
 
  scp -r FORCING jelt@login.archer.ac.uk:/work/n01/n01/jelt/INDIAN_OCEAN_AUTO/SURFACE_FORCING/
@@ -138,6 +147,12 @@ Run::
 . ./make_SBC_weights.sh
 
 This will generate bilin and bicubic weights
+
+This pops out:
+
+weights*
+
+
 
 Generate Initial Conditions and Open Boundary Conditions
 ========================================================
@@ -166,7 +181,11 @@ nemo_IC_temperature.m
 
 nemo_IC_salinity.m
 
-This will pop out initial condition files. 
+This will pop out initial condition files:
+
+initcd_votemper.nc
+
+initcd_vosaline.nc
 
 Open Boundary Conditions
 ========================
@@ -233,6 +252,10 @@ year = '2017';                  % e.g. 'INDIAN_bdy_SAL_y2017...'
 
 This takes a loooong as the interpolation is expensive.
 
+This pops out (12 x 5) files per year:
+
+INDIAN_bdy_*
+
 
 
 Rivers
@@ -249,6 +272,10 @@ coastal-stns-Vol-monthly.updated-oct2007.nc
 The last file is in /projectsa/NEMO/ash/NEMO_INDIA/RIVERS/ash_nrct/rivers/DATA/
 
 run river_maker.m making sure it can see your coordinates.nc bathy_meter.nc coastal-stns-Vol-monthly.updated-oct2007.nc and that Coast_finder.m is in the same directory.
+
+this pops out:
+
+river_test.nc
 
 
 Running NEMO
