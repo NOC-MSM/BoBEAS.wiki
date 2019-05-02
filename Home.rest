@@ -191,6 +191,8 @@ This will generate initial condition files::
 Open Boundary Conditions
 ========================
 
+Parallel notes in development :https://github.com/NOC-MSM/BoBEAS/wiki/Open-boundary-conditions#open-boundary-conditions
+
 The required inputs for this are::
 
   coordinates.bdy.nc % Which is produced when you make generate tidal forcing
