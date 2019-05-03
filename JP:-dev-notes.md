@@ -1,6 +1,7 @@
 # Dev log notes
 
 *3 May 19* 
+
 3rd restart blow up (velocity) at nt=154937
 ::
 
@@ -34,3 +35,13 @@
 
 
 Inspection of the solver.stat file doesn't show anything in SSS or SSH ![solver.stat quick plot. x=iteration](https://www.dropbox.com/s/dk1ezdtf2so0o2e/screenshot_solver.stat.png?dl=0)
+
+*This is almost certainly a boundary condition choice issue* as the model is deviating from the parent.
+
+To - do
+=======
+* I should not have linked Ash's restart dir, as I can't write to it.
+* Check writing restarts to JASMIN
+* Share bdy files
+* Compare namelist files with Caribbean config. In particular horizontal diff and bdy choices
+* ?Rebuild model for Apr 2019? as demo
