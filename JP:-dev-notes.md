@@ -40,8 +40,15 @@ Inspection of the solver.stat file doesn't show anything in SSS or SSH ![solver.
 
 To - do
 =======
-* I should not have linked Ash's restart dir, as I can't write to it.
+* Run to the 15th Apr and output restart.
 * Check writing restarts to JASMIN
 * Share bdy files
-* Compare namelist files with Caribbean config. In particular horizontal diff and bdy choices
+* Compare namelist files with Caribbean config. In particular horizontal diff and bdy choices ---> rim width issue
 * ?Rebuild model for Apr 2019? as demo
+
+---
+
+it = 154080 is about the 16th April (depending on leap year or not and depending how the counting start - but it is stable then!)
+
+submitted: 6180292.sdb
+
