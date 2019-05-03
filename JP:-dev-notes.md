@@ -2,7 +2,7 @@
 
 *3 May 19* 
 
-3rd restart blow up (velocity) at nt=154937
+3rd restart blow up (velocity) at nt=154937 (~17 Apr 2016)
 ::
 
   >                     ---> ./fluxes/ERA5_LSM.nc OK
