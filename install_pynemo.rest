@@ -1,5 +1,5 @@
-Install NEMO Relocatable Configuration Tool (NRCT)
-==================================================
+Install NEMO Relocatable Configuration Tool (NRCT) aka PyNEMO
+=============================================================
 
 This is interchangably called PyNEMO (originally), then NRCT (which is a rubbish name), then we reverted back to PyNEMO.
 
