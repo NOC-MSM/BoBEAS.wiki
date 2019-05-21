@@ -85,7 +85,7 @@ Use SCRIP tools to remap to the new grid
 ----------------------------------------
 
 Now do interpolation onto child lateral grid.  The ``scrip`` tools are built in ``TDIR``
-with a few modifications see `SCRIPTS/make_tools.sh <make_tools.sh>`_
+with a few modifications see `SCRIPTS/make_tools.sh <../SCRIPTS/make_tools.sh>`_
 Then
 ::
 
