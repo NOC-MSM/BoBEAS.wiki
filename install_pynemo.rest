@@ -7,7 +7,7 @@ This is interchangably called PyNEMO (originally), then NRCT (which is a rubbish
 
   ssh -Y livljobs4
 
-  export CONFIG=SWPacific
+  export CONFIG=BoBEAS
   export WORK=/work
   export WDIR=$WORK/$USER/NEMO/$CONFIG
   export INPUTS=$WDIR/INPUTS
