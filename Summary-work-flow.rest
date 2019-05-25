@@ -2,6 +2,9 @@
 Setting up a Bay of Bengal and East Arabian Sea (BoBEAS) NEMO (pre)v4 configuration
 ==============================================================================
 
+This page contains the original notes that Ash wrote to replicate his work. Some elements of this work have moved to their own pages in order to support python tooling.
+
+
 Machines: ARCHER
 
 archer$
