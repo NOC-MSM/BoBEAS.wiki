@@ -4,8 +4,12 @@ Setting up a Bay of Bengal and East Arabian Sea (BoBEAS) NEMO (pre)v4 configurat
 
 This page contains the original notes that Ash wrote to replicate his work. Some elements of this work have moved to their own pages in order to support python tooling:
 
-`<generate_initial_conditions.rst>`_
+* Recipe to build a initial condition from CMEMS data `<generate_CMEMS_initial_conditions.rst>`_
+* Recipe to build a open boundaries (T,S,u,v) from CMEMS data`<generate_copernicus_obc.rst>`_
+* Recipe to build PyNEMO tool for the open boundaries `<install_pynemo.rst>`_
 
+
+---
 
 
 Machines: ARCHER
