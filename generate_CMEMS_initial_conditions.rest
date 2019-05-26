@@ -350,7 +350,7 @@ Interpolate in z on the fly
 
 For vertical interpolation we let NEMO do the heavy lifting. This requires some changes
 to the FORTRAN using ``par_oce.F90`` and ``dtatsd.F90`` in ``MY_SRC``. See
-the `<.Summary\ work\ flow>`_ (or `<build_opa_orchestra.rst>`_ if link exists). 
+the *Summary work flow* page (or `<build_opa_orchestra.rst>`_ if link exists). 
 
 Maybe move the executable to something memorable e.g.::
 
