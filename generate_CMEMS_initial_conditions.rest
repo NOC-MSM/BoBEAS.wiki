@@ -350,7 +350,7 @@ Interpolate in z on the fly
 
 For vertical interpolation we let NEMO do the heavy lifting. This requires some changes
 to the FORTRAN using ``par_oce.F90`` and ``dtatsd.F90`` in ``MY_SRC``. See
-`<build_opa_orchestra.rst>`_
+the `<.Summary work flow>`_ (or `<build_opa_orchestra.rst>`_ if link exists). 
 
 Maybe move the executable to something memorable e.g.::
 
@@ -475,8 +475,8 @@ Initial condition:
 
 Restart files (after 30hrs):
   EXP_Apr16/restarts
-  BoBEAS_00014400_restart_0???.nc
+  BoBEAS_00014400_restart????.nc
 
 Tidal files:
   EXP_Apr19/TIDES
-  BoBEAS_bdytide_rotT_??_grid_[TUV].nc
+  BoBEAS_bdytide_rotT*[TUV].nc
