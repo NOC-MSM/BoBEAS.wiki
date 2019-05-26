@@ -4,6 +4,8 @@ Generate Initial conditions from CMEMS data
 
 *(17 May 2019)*
 
+This is based on a `more general recipe <generate_initial_conditions.rst>`_
+
 To use initial conditions from an existing CMEMS T,S field you might need to do a bit
 of interpolation. It is advisable to let NEMO do the heavy lifting for vertical
 interpolation (requiring some FORTRAN modifications in MY_SRC), though SOSIE tools can be user
