@@ -1,6 +1,13 @@
 Generating open boundary condition files from COPERNICUS data
 =============================================================
 
+THIS NEEDS TIDYING. THE WORKFLOW DESCRIBES T,S,U,V BOUNDARIES AND NOT TIDES (to
+be added).
+
+THE WORKFLOW DESCRIBES HOW I PULLED DOWN A YEAR OF CMEMS DATA (PROBABLY TO BE ABSTRACTED 
+TO A SEPARATE PAGE.)
+
+
 * parent data source: COPERNICUS
 * generation tool: PyNEMO
 * parent data on JASMIN.
