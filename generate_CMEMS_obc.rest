@@ -16,7 +16,7 @@ CMEMS Copernicus data (and, optionally, FES2014 tidal data).
 
 
 For the purposes of progress I am going to do the open bcs extraction using
-pynemo install on JASMIN or livljobs ``<install_pynemo.rst>_``.
+`pynemo install on JASMIN or livljobs <https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_.
 
 Workflow:
 =========
@@ -288,7 +288,7 @@ You are then ready to run the PyNEMO tool for the open boundary conditions.
 Run PyNEMO
 ==========
 
-PyNEMO can be run on JASMIN. I `installed and tested<https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_ it there
+PyNEMO can be run on JASMIN. I `installed and tested <https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_ it there
 though all the work was done on a local (livljobs) server. After generating the files
 I clip the velocities to keep things stable (there must have been a mismatch
 between the vertical masks which I haven't ironed out.)
@@ -355,11 +355,11 @@ This should produce a year of monthly files like (here for Jan 2018)::
 Clip velocity fields
 --------------------
 
-Finally `clip the VELOCITY<https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/clip_bdy_vel.py>`_ boundaries (because I am being super conservative about
-keeping this stable - and I have a suspicion I wasn't careful with the masking),
- and copy to ARCHER::
+Finally `clip the VELOCITY <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/clip_bdy_vel.py>`_ boundaries (because I am being super conservative about
+keeping this stable - and I have a suspicion I wasn't careful with the
+ masking), and copy to ARCHER::
 
-  python clip_bdy_vel.py
+   python clip_bdy_vel.py
 
 This automates (across a year of files)::
 
@@ -390,7 +390,7 @@ Manually set FES as data source in ``Python/pynemo/tide/nemo_bdy_tide3.py``. Thi
 path to the FES2014 data. (The path for tidal forcing in namelist.bdy is not read. So make the appropriate downloads and path edits if you want to
 generate you own tidal harmonic boundaries. Otherwise use the files shared on JASMIN).
 
-Compile pynemo etc as in `<https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_
+Compile pynemo etc as in `install_pynemo <https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_
 
 In a ``namelist.bdy`` set rimwidth=1 and turn off all the open bcs stuff::
 
@@ -441,6 +441,7 @@ Get the static files::
     wget ftp://jpolton:JeffPCMEMS2018@nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024-statics/GLO-MFC_001_024_mask_bathy.nc
 
 Cut them down::
+
   module load nco/gcc/4.4.2.ncwa
   ncks -d longitude,60.,110. -d latitude,0.,30. GLO-MFC_001_024_coordinates.nc  cut_coordinates.nc
   ncks -d longitude,60.,110. -d latitude,0.,30. GLO-MFC_001_024_mask_bathy.nc  cut_mask_bathy.nc
@@ -467,6 +468,4 @@ Implement a threshold value on the velocities as a temporary fix::
     ncap2 -O -s 'where(vozocrtx>0.5)  vozocrtx=0.5'  BoBEAS_bdyU_y2019m04.nc BoBEAS_bdyU_y2019m04.nc
 
 
-Copy it to where it needs to be.
-
----
+Copy them to where they need to be.
