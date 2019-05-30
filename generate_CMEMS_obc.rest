@@ -39,25 +39,23 @@ are specified in the namelist.bdy file::
  sn_src_hgr = './mesh_hgr_src.nc'   !  parent /grid/
  sn_src_zgr = './mesh_zgr_src.nc'   !  parent
 
-This would normally all be obtrained from the domain_cfg.nc file, if it was
-available.
+This would normally all be obtained from the domain_cfg.nc file, if it was
+available. Instead these are obtained from the static files at ``ftp://nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024-statics``.
 
-ftp://nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024-statics
-
-get the statics files::
+E.g. get the statics files::
 
   wget ftp://jpolton:JeffPCMEMS2018@nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024-statics/GLO-MFC_001_024_coordinates.nc
   wget ftp://jpolton:JeffPCMEMS2018@nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024-statics/GLO-MFC_001_024_mask_bathy.nc
-  #wget ftp://jpolton:JeffPCMEMS2018@nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024-statics/GLO-MFC_001_024_mdt.nc
 
-Copy them into $INPUTS directory.
-jasmin-xfer1.ceda.ac.uk
-cd  /gws/nopw/j04/campus/pseudoDropBox/BoBEAS/INPUTS
-wget ftp://jpolton:JeffPCMEMS2018@nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024/2016/01/mercatorpsy4v3r1_gl12_mean_20160101_R20160113.nc
+Copy them into ``$INPUTS`` directory::
+
+  jasmin-xfer1.ceda.ac.uk $
+  cd  /gws/nopw/j04/campus/pseudoDropBox/BoBEAS/INPUTS
+  wget ftp://jpolton:JeffPCMEMS2018@nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024/2016/01/mercatorpsy4v3r1_gl12_mean_20160101_R20160113.nc
 
 
 Try and create a post-hoc bathymetry file for child model (ideally this would be
-the source of bathymetry in the domain_cfg.nc file, but it is hard to recover
+the source of bathymetry in the ``domain_cfg.nc`` file, but it is hard to recover
 what Ash did so I will reverse engineer it). First create a variable of the
 appropriate name, dimension and type::
 
@@ -196,10 +194,14 @@ The CMEMS data are daily. Here I either use existing daily files (that Ash downl
 and longer to deal with the data drop outs.
 
 In summary:
+
 * Obtain monthly files. (At present, PyNEMO likes to read in and process data that is
 at least a month long in order to create monthly files).
+
 * build PyNEMO namelist files
+
 * run PyNEMO;
+
 * clip velocity fields
 
 
@@ -330,8 +332,8 @@ Running PyNEMO on livljobs
 
 JASMIN didn't have enough memory to complete the dev cycle / debugging (using
 global data sets) so I have
-rsynced the ``BOBEAS/INPUTS`` directory to Liverpool and proceeded from there:
- ``/projectsa/accord/BOBEAS/INPUTS/``::
+rsynced the ``BOBEAS/INPUTS`` directory to Liverpool and proceeded from there. (For
+my interest: ``$INPUTS = /projectsa/accord/BOBEAS/INPUTS/``)::
 
   cd $INPUTS
 
@@ -355,9 +357,9 @@ This should produce a year of monthly files like (here for Jan 2018)::
 Clip velocity fields
 --------------------
 
-Finally `clip the VELOCITY <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/clip_bdy_vel.py>`_ boundaries (because I am being super conservative about
-keeping this stable - and I have a suspicion I wasn't careful with the
- masking), and copy to ARCHER::
+Finally `clip the VELOCITY <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/clip_bdy_vel.py>`_ boundaries
+(because I am being super conservative about keeping this stable - and I have a
+suspicion I wasn't careful with the masking), and copy to ARCHER::
 
    python clip_bdy_vel.py
 
