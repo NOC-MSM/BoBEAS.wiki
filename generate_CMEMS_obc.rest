@@ -4,7 +4,7 @@ Generating open boundary condition files from COPERNICUS data
 THIS NEEDS TIDYING. THE WORKFLOW DESCRIBES T,S,U,V BOUNDARIES AND NOT TIDES (to
 be added).
 
-THE WORKFLOW DESCRIBES HOW I PULLED DOWN A YEAR OF CMEMS DATA (PROBABLY TO BE ABSTRACTED 
+THE WORKFLOW DESCRIBES HOW I PULLED DOWN A YEAR OF CMEMS DATA (PROBABLY TO BE ABSTRACTED
 TO A SEPARATE PAGE.)
 
 
@@ -296,31 +296,19 @@ Copy it to where it needs to be.
 
 
 
-Notes on generating monthly boundary files for 2016.
-===================================================
+Notes on generating a year of monthly boundary files. E.g. for 2018
+===================================================================
 
 Using existing daily files.
 
-First concat into monthly files.
-
-Build ncml file for all the daily inputs. Note have to have wrap around values for
-the interpolation to work,
-so have duplicated Jan 1st and Dec 31st, but have rewritten their timestamps to
- appear like they were the +/-24hours counterparts.
-mercator_2016.ncml
-
-pynemo -s namelist_2016.bdy
-
-Clip the velocities.
-
----
+First concat into monthly files. (At present, PyNEMO likes to read in and process data that is
+at least a month long in order to create monthly files).
 
 Download 2018 data. Save as One-File-per-Variable-per-Month
 
 livljobs4 $
 
-python
-::
+The script looks something like::
 
   vi get_CMEMS_2018.py
 
@@ -371,6 +359,51 @@ Then concat the daily files into months::
 
   python concat_daily_files.py
 
+
+At this stage you should have monthly netcfg files from the parent data of T,S,U,V,SSH.
+These are then processed to extract and interpolate the boundary values in the child model.
+
+Build ncml file for all the daily inputs. Note have to have wrap around values for
+the interpolation to work over multiples of single months. This might mean spoofing
+the dates for Jan 1st and Dec 31st fields, from
+the neighbouring years, if the fields do not exist.
+
+Get files from repository. See e.g. `mercator_2016.ncml <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/mercator_2016.ncml>`_
+Which is read by `namelist_2016.bdy <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/namelist_2016.bdy>`_
+
+Follow instructions to `install pynemo<https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_
+Then run tool::
+
+  pynemo -s namelist_2018.bdy
+
+Then `clip the VELOCITY<https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/clip_bdy_vel.py>`_ boundaries (because I am being super conservative about
+keeping this stable - and I have a suspicion I wasn't careful with the masking),
+ and copy to ARCHER::
+
+  python clip_bdy_vel.py
+
+This automates (across a year of files)::
+
+  ncap2 -O -s 'where(vomecrty<-0.5) vomecrty=-0.5' BoBEAS_bdyV_y2018m01.nc BoBEAS_bdyV_y2018m12.nc
+  ncap2 -O -s 'where(vomecrty>0.5)  vomecrty=0.5'  BoBEAS_bdyV_y2018m01.nc BoBEAS_bdyV_y2018m12.nc
+  ncap2 -O -s 'where(vozocrtx<-0.5) vozocrtx=-0.5' BoBEAS_bdyU_y2018m01.nc BoBEAS_bdyU_y2018m12.nc
+  ncap2 -O -s 'where(vozocrtx>0.5)  vozocrtx=0.5'  BoBEAS_bdyU_y2018m01.nc BoBEAS_bdyU_y2018m12.nc
+  rsync ... to_ARCHER ...
+
+Copy the T files too (because the script didn't do that!)::
+
+  for file in BoBEAS_bt_bdyT_y2018*nc; do rsync -uvt $file jelt@login.archer.ac.uk:/work/n01/n01/jelt/BoBEAS/EXP_2016/OBC/.; done
+  for file in BoBEAS_bdyT_y2018*nc; do rsync -uvt $file jelt@login.archer.ac.uk:/work/n01/n01/jelt/BoBEAS/EXP_2016/OBC/.; done
+
+
+
+
+
+---
+
+
+
+
 The run pynemo::
 
   pynemo -s namelist.bdy
@@ -380,8 +413,15 @@ keeping this stable). And copy to ARCHER::
 
   python clip_bdy_vel.py
 
+To automate::
+
+  ncap2 -O -s 'where(vomecrty<-0.5) vomecrty=-0.5' BoBEAS_bdyV_y2016m01.nc BoBEAS_bdyV_y2016m12.nc
+  ncap2 -O -s 'where(vomecrty>0.5)  vomecrty=0.5'  BoBEAS_bdyV_y2016m01.nc BoBEAS_bdyV_y2016m12.nc
+  ncap2 -O -s 'where(vozocrtx<-0.5) vozocrtx=-0.5' BoBEAS_bdyU_y2016m01.nc BoBEAS_bdyU_y2016m12.nc
+  ncap2 -O -s 'where(vozocrtx>0.5)  vozocrtx=0.5'  BoBEAS_bdyU_y2016m01.nc BoBEAS_bdyU_y2016m12.nc
+  rsync ... to_ARCHER ...
 
 Copy the T files too::
 
-  for file in 'ls BoBEAS_bt_bdyT_y2016*'; do rsync -uvt $file jelt@login.archer.ac.uk:/work/n01/n01/jelt/BoBEAS/EXP_2016/OBC/.; done
-  for file in 'ls BoBEAS_bdyT_y2016*'; do rsync -uvt $file jelt@login.archer.ac.uk:/work/n01/n01/jelt/BoBEAS/EXP_2016/OBC/.; done
+  for file in BoBEAS_bt_bdyT_y2016*nc; do rsync -uvt $file jelt@login.archer.ac.uk:/work/n01/n01/jelt/BoBEAS/EXP_2016/OBC/.; done
+  for file in BoBEAS_bdyT_y2016*nc; do rsync -uvt $file jelt@login.archer.ac.uk:/work/n01/n01/jelt/BoBEAS/EXP_2016/OBC/.; done
