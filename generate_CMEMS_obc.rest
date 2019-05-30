@@ -1,20 +1,16 @@
 Generating open boundary condition files from COPERNICUS data
 =============================================================
 
-THIS NEEDS TIDYING. THE WORKFLOW DESCRIBES T,S,U,V BOUNDARIES AND NOT TIDES (to
-be added).
+The following describes how to generate open boundary condition files using
+CMEMS Copernicus data (and, optionally, FES2014 tidal data).
 
-THE WORKFLOW DESCRIBES HOW I PULLED DOWN A YEAR OF CMEMS DATA (PROBABLY TO BE ABSTRACTED
-TO A SEPARATE PAGE.)
-
-
-* parent data source: COPERNICUS
+* parent data source (T,S,U,V): COPERNICUS -  GLOBAL_ANALYSIS_FORECAST_PHY_001_024 (daily variables)
+* parent data source (harmonic Z,U,V): FES2014 tidal data (optional)
 * generation tool: PyNEMO
-* parent data on JASMIN.
+* parent data on JASMIN / livljobs6.
 * Generate multiple years in yearly blocks.
 
-* Parent data: GLOBAL_ANALYSIS_FORECAST_PHY_001_024 (daily variables)
-* Access script::
+* Data access command::
 
   python -m motuclient --motu http://nrt.cmems-du.eu/motu-web/Motu --service-id GLOBAL_ANALYSIS_FORECAST_PHY_001_024-TDS --product-id global-analysis-forecast-phy-001-024 --longitude-min 60 --longitude-max 110 --latitude-min 0 --latitude-max 30 --date-min "2016-01-01 12:00:00" --date-max "2016-01-02 12:00:00" --depth-min 0.493 --depth-max 5727.918000000001 --variable thetao --variable so --variable zos --variable uo --variable vo --out-dir <OUTPUT_DIRECTORY> --out-name <OUTPUT_FILENAME> --user <USERNAME> --pwd <PASSWORD>
 
@@ -29,6 +25,8 @@ Workflow:
 * Generate monthly boundary files from parent on parent grid
 * Build PyNEMO namelist files
 * run PyNEMO
+* Generating harmonic tidal boundary conditions
+
 
 
 
@@ -208,7 +206,7 @@ at least a month long in order to create monthly files).
 Concatenating daily files into monthly files on parent grid
 -----------------------------------------------------------
 
-Either download 2018 data and save as One-File-per-Variable-per-Month
+Either `download 2018 data and save as One-File-per-Variable-per-Month <STARTFILES/OPEN_BOUNDARIES/get_CMEMS_2018.py>`_
 
 livljobs4 $
 
@@ -259,7 +257,7 @@ Execute script::
   python get_CMEMS_2018.py
 
 
-Or concat existing daily files into monthly files::
+Or `concat existing daily files into monthly files <STARTFILES/OPEN_BOUNDARIES/concat_daily_files.py>`_::
 
   python concat_daily_files.py
 
@@ -379,13 +377,53 @@ Copy the T files too (because the script didn't do that!)::
 
 
 
+Generating harmonic TIDAL boundary conditions
+=============================================
+
+PyNEMO has to be re-built to generate the tides. This is because I was not smart
+enough to embed this changes required into the same branch. Of course this will all
+be fixed but for now it is a bit of a hack.
+
+Recall  PyNEMO for 3d fields was build on branch ORCA0083.
+Here we build on branch ``Generalise-tide-input``.
+Manually set FES as data source in ``Python/pynemo/tide/nemo_bdy_tide3.py``. This requires a hardwired
+path to the FES2014 data. (The path for tidal forcing in namelist.bdy is not read. So make the appropriate downloads and path edits if you want to
+generate you own tidal harmonic boundaries. Otherwise use the files shared on JASMIN).
+
+Compile pynemo etc as in `<https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_
+
+In a ``namelist.bdy`` set rimwidth=1 and turn off all the open bcs stuff::
+
+  ln_dyn2d       = .false.               !  boundary conditions for barotropic fields
+  ln_dyn3d       = .false.               !  boundary conditions for baroclinic velocities
+  ln_tra         = .false.               !  boundary conditions for T and S
+
+Just use::
+
+   ln_tide = .true.
+
+Run (e.g.)::
+
+  pynemo -s namelist.bdy
+
+Generates::
+
+  coordinates.bdy.nc
+  BoBEAS_bdytide*rotT*nc
+
+Beware that this ``coordinates.bdy.nc`` has a different rimwidth to the one you want to use.
+Delete it straight away so you don't get it mixed up::
+
+  rm coordinates.bdy.nc
+
+Put the new files where they need to be (i.e. where the NEMO ``namelist_cfg`` points)
 
 
 
 APPENDIX
 ========
 
-As an aside here are the notes for generating the April 2019 boundary files: 20 April – 10 May ish
+As an aside here are the notes for generating the April 2019 T,S,U,V boundary files: 20 April – 10 May ish
 
 Get the state variable data::
 
@@ -401,13 +439,11 @@ Get the static files::
 
     wget ftp://jpolton:JeffPCMEMS2018@nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024-statics/GLO-MFC_001_024_coordinates.nc
     wget ftp://jpolton:JeffPCMEMS2018@nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024-statics/GLO-MFC_001_024_mask_bathy.nc
-    #wget ftp://jpolton:JeffPCMEMS2018@nrt.cmems-du.eu/Core/GLOBAL_ANALYSIS_FORECAST_PHY_001_024/global-analysis-forecast-phy-001-024-statics/GLO-MFC_001_024_mdt.nc
 
 Cut them down::
   module load nco/gcc/4.4.2.ncwa
   ncks -d longitude,60.,110. -d latitude,0.,30. GLO-MFC_001_024_coordinates.nc  cut_coordinates.nc
   ncks -d longitude,60.,110. -d latitude,0.,30. GLO-MFC_001_024_mask_bathy.nc  cut_mask_bathy.nc
-  #ncks -d longitude,60.,110. -d latitude,0.,30. GLO-MFC_001_024_mdt.nc  cut_mdt.nc # Don't use
 
 Run pynemo::
 
