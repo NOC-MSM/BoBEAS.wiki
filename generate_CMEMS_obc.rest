@@ -206,7 +206,7 @@ at least a month long in order to create monthly files).
 Concatenating daily files into monthly files on parent grid
 -----------------------------------------------------------
 
-Either `download 2018 data and save as One-File-per-Variable-per-Month <STARTFILES/OPEN_BOUNDARIES/get_CMEMS_2018.py>`_
+Either `download 2018 data and save as One-File-per-Variable-per-Month <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/get_CMEMS_2018.py>`_
 
 livljobs4 $
 
@@ -257,7 +257,7 @@ Execute script::
   python get_CMEMS_2018.py
 
 
-Or `concat existing daily files into monthly files <STARTFILES/OPEN_BOUNDARIES/concat_daily_files.py>`_::
+Or `concat existing daily files into monthly files <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/concat_daily_files.py>`_::
 
   python concat_daily_files.py
 
@@ -277,7 +277,7 @@ the neighbouring years, if the fields do not exist.
 Get files from repository. See e.g. `mercator_2018.ncml <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/mercator_2018.ncml>`_
 Which is read by `namelist_2018.bdy <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/namelist_2018.bdy>`_
 
-Follow instructions to `install pynemo<https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_
+Follow instructions to `install pynemo <https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_
 
 You are then ready to run the PyNEMO tool for the open boundary conditions.
 
