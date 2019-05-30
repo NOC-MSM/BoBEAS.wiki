@@ -16,7 +16,7 @@ CMEMS Copernicus data (and, optionally, FES2014 tidal data).
 
 
 For the purposes of progress I am going to do the open bcs extraction using
-pynemo install on JASMIN or livljobs ``<install_pynemo.rst>_``.
+`pynemo install on JASMIN or livljobs <https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_.
 
 Workflow:
 =========
@@ -288,7 +288,7 @@ You are then ready to run the PyNEMO tool for the open boundary conditions.
 Run PyNEMO
 ==========
 
-PyNEMO can be run on JASMIN. I `installed and tested<https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_ it there
+PyNEMO can be run on JASMIN. I `installed and tested <https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_ it there
 though all the work was done on a local (livljobs) server. After generating the files
 I clip the velocities to keep things stable (there must have been a mismatch
 between the vertical masks which I haven't ironed out.)
