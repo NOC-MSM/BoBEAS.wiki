@@ -28,13 +28,9 @@ Workflow:
 * Generating harmonic tidal boundary conditions
 
 
-Alternatively the files generated here can be downloaded from JASMIN::
+Alternatively the files generated here can be downloaded from `JASMIN data storage <https://github.com/NOC-MSM/BoBEAS/wiki/JASMIN_data_storage>`_.
 
-  /gws/nopw/j04/campus/pseudoDropBox/BoBEAS/
-  |__ OBC
-      |__ 2016
-      |__ 2017
-      |__ 2018
+
 
 Building parent grid files
 ==========================

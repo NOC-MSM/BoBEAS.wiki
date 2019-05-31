@@ -1,0 +1,28 @@
+JASMIN data storage
+===================
+
+Data files for running the model can either be locally generated
+or downloaded from JASMIN. The files structure is set out as follows::
+
+  /gws/nopw/j04/campus/pseudoDropBox/BoBEAS/
+  |
+  |__ OBC
+  |    |__ 2016
+  |    |__ 2017
+  |    |__ 2018
+  |    |__ 2019
+  |
+  |__ TIDES_FES2014
+  |
+  |__ INPUTS
+  |
+  |__ restarts
+  |    |
+  |    |__ 
+  |
+  |
+  |__ EXP_Apr19
+       |__ ICS
+       |__ OBC
+       |__ restarts
+       |__ TIDES
