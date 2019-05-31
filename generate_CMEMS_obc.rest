@@ -139,7 +139,7 @@ have a singleton time dimension...
 
 Preprocess the parent coordinates file so that it has a time dimension [t,y,x].
 For now, this is easier than fixing pynemo to accept generalised dimensional
- files ...::
+ files::
 
   livljobs6:
   module load nco/gcc/4.4.2.ncwa
