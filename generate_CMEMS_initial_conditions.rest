@@ -212,7 +212,9 @@ It is advisable to let NEMO do the details of vertical interpolation. Use SOSIE
  tools for the flood filling and for getting the *same number of levels* as
  appear in the child grid.
 
- Edit namelists to the variables you want::
+ Edit namelists to the variables you want (This reflects an old version
+  483782ed3ef2270edea372cec46ce7bd78b80d75 of the namelist. The repo hosts
+   namelists for the latest version)::
 
   vi initcd_vosaline.namelist
   &ninput
