@@ -7,6 +7,7 @@ This page contains the original notes that Ash wrote to replicate his work. Some
 * Recipe to build a initial condition from CMEMS data `<generate_CMEMS_initial_conditions>`_
 * Recipe to build a open boundaries (T,S,u,v) from CMEMS data `<generate_CMEMS_obc>`_
 * Recipe to build PyNEMO tool for the open boundaries `<install_pynemo>`_
+* Description of the netcdf files stored on JASMIN (boundary files, inital conditions, etc) `<JASMIN_data_storage>`_
 
 
 ---
