@@ -9,7 +9,6 @@ This page contains the original notes that Ash wrote to replicate his work. Some
 * Recipe to build PyNEMO tool for the open boundaries `<install_pynemo>`_
 * Description of the netcdf files stored on JASMIN (boundary files, inital conditions, etc) `<JASMIN_data_storage>`_
 
-![Bathymetry for BoBEAS domain](https://github.com/NOC-MSM/BoBEAS/wiki/FIGURES/BoBEAS_bathymetry.jpg)
 ---
 
 
