@@ -2,6 +2,28 @@ Generate Initial conditions from CMEMS data
 +++++++++++++++++++++++++++++++++++++++++++
 +++++++++++++++++++++++++++++++++++++++++++
 
+*(31 Oct 2019)*
+Juan noted the following as improvements to the notes, though these have not yet been integrated::
+
+  Just some details on what I did different to the scripts you sent:
+
+  1. I use a non-modified version of SCRIP to perform the horizontal interpolation of the source. Afterwards, I simply selected the first time of the SCRIP output:
+
+  ncks -O -d time_counter,0,0 initcd_origz_votemper.nc initcd_origz_votemper.nc
+  ncks -O -d time_counter,0,0 initcd_origz_vosaline.nc initcd_origz_vosaline.nc
+
+  2. I played a bit with the lines to create the land/sea mask of the source after interpolation, in particular the SSS limit for which we set the land points. It was originally set to 30, but it looks like 20 gives slightly better results:
+
+  ncks -O -v vosaline initcd_origz_vosaline.nc initcd_origz_mask.nc
+  ncap2 -O -s 'where(vosaline <=20.) vosaline=0' initcd_origz_mask.nc initcd_origz_mask.nc
+  ncap2 -O -s 'where(vosaline >0.) vosaline=1' initcd_origz_mask.nc initcd_origz_mask.nc
+  ncrename -v vosaline,mask initcd_origz_mask.nc
+
+  Regards,
+
+  JuanMa
+
+
 *(17 May 2019)*
 
 To use initial conditions from an existing CMEMS T,S field you might need to do a bit
