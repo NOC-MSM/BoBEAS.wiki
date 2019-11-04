@@ -107,6 +107,7 @@ Use SCRIP tools to remap to the new grid
 Now do interpolation onto child lateral grid.  The ``scrip`` tools are built in ``TDIR``
 with a few modifications see
  `REPO:SCRIPTS/make_tools.sh <https://github.com/NOC-MSM/BoBEAS/blob/master/SCRIPTS/make_tools.sh>`_.
+
 Then
 ::
 
@@ -167,6 +168,14 @@ Creates ``initcd_origz_votemper.nc``. Then::
 Creates ``initcd_origz_vosaline.nc``.
 
 These files have the same vertical grid as the parent data.
+
+It looks like it is possible to use the ``scrip`` tools without any modifications,
+although after running them we would need to manually select the first time step of
+the output files before continuing::
+
+    ncks -O -d time_counter,0,0 initcd_origz_votemper.nc initcd_origz_votemper.nc
+    ncks -O -d time_counter,0,0 initcd_origz_vosaline.nc initcd_origz_vosaline.nc
+
 ---
 
 
@@ -181,7 +190,8 @@ to water by "flooding" the domain. This can be done with the SOSIE tool.
 Before building and using the tool first make a land mask file to tell the SOSIE
 what needs flooding. Use the salinity field to do this since we know the
 salinity field is zero on land. Using NCO tools (mask out the fresh coastal water
-as it makes a mess of the flood filling and subsequent z-interpolation)::
+as it makes a mess of the flood filling and subsequent z-interpolation; slightly
+decreasing the upper limit of salinity might offer better results)::
 
   module unload cray-netcdf-hdf5parallel cray-hdf5-parallel
   module load cray-netcdf cray-hdf5
