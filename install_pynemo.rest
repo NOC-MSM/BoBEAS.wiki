@@ -36,7 +36,7 @@ Though this might seem like hard work to generate some boundary conditions when 
   conda install -c https://conda.anaconda.org/srikanthnagella pyjnius
 
 Find java object by doing a ``which java`` and then following the trail
-find  /usr/lib/jvm/jre-1.7.0-openjdk.x86_64/ -name libjvm.so -print
+``find  /usr/lib/jvm/jre-1.7.0-openjdk.x86_64/ -name libjvm.so -print``
 ::
 
   cd $WORK/$USER
