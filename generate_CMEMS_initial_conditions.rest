@@ -1,18 +1,19 @@
 Generate Initial conditions from CMEMS data
 +++++++++++++++++++++++++++++++++++++++++++
-+++++++++++++++++++++++++++++++++++++++++++
 
 *(31 Oct 2019)*
 Juan noted the following as improvements to the notes, though these have not yet been integrated::
 
   Just some details on what I did different to the scripts you sent:
 
-  1. I use a non-modified version of SCRIP to perform the horizontal interpolation of the source. Afterwards, I simply selected the first time of the SCRIP output:
+  1. I use a non-modified version of SCRIP to perform the horizontal interpolation of the source. Afterwards, I simply selected
+ the first time of the SCRIP output:
 
   ncks -O -d time_counter,0,0 initcd_origz_votemper.nc initcd_origz_votemper.nc
   ncks -O -d time_counter,0,0 initcd_origz_vosaline.nc initcd_origz_vosaline.nc
 
-  2. I played a bit with the lines to create the land/sea mask of the source after interpolation, in particular the SSS limit for which we set the land points. It was originally set to 30, but it looks like 20 gives slightly better results:
+  2. I played a bit with the lines to create the land/sea mask of the source after interpolation, in particular 
+  the SSS limit for which we set the land points. It was originally set to 30, but it looks like 20 gives slightly better results:
 
   ncks -O -v vosaline initcd_origz_vosaline.nc initcd_origz_mask.nc
   ncap2 -O -s 'where(vosaline <=20.) vosaline=0' initcd_origz_mask.nc initcd_origz_mask.nc
@@ -106,7 +107,7 @@ Use SCRIP tools to remap to the new grid
 
 Now do interpolation onto child lateral grid.  The ``scrip`` tools are built in ``TDIR``
 with a few modifications see
- `REPO:SCRIPTS/make_tools.sh <https://github.com/NOC-MSM/BoBEAS/blob/master/SCRIPTS/make_tools.sh>`_.
+`REPO:SCRIPTS/make_tools.sh <https://github.com/NOC-MSM/BoBEAS/blob/master/SCRIPTS/make_tools.sh>`_.
 
 Then
 ::
@@ -132,7 +133,7 @@ Edit the input files::
     input_vars = "depth", "time"
 
 
-Similarly for the *vosaline.nc file::
+Similarly for the `*vosaline.nc` file::
 
   vi $INPUTS/namelist_reshape_bilin_initcd_vosaline
   &grid_inputs
@@ -241,12 +242,12 @@ The sosie routine is VERY slow first time round (1hr). This is when it
 makes a ``sosie_mapping`` file that can be reused for other variables.
 
 It is advisable to let NEMO do the details of vertical interpolation. Use SOSIE
- tools for the flood filling and for getting the *same number of levels* as
- appear in the child grid.
+tools for the flood filling and for getting the *same number of levels* as
+appear in the child grid.
 
- Edit namelists to the variables you want (This reflects an old version
-  483782ed3ef2270edea372cec46ce7bd78b80d75 of the namelist. The repo hosts
-   namelists for the latest version)::
+Edit namelists to the variables you want (This reflects an old version
+ 483782ed3ef2270edea372cec46ce7bd78b80d75 of the namelist. The repo hosts
+namelists for the latest version)::
 
   vi initcd_vosaline.namelist
   &ninput
@@ -265,7 +266,7 @@ It is advisable to let NEMO do the details of vertical interpolation. Use SOSIE
   cv_lsm_in = 'mask'
   ldrown    = T
   ...
-
+  /
   &n3d
   cf_z_in  = 'initcd_origz_vosaline.nc'
   cv_z_in  = 'gdept'
@@ -275,8 +276,6 @@ It is advisable to let NEMO do the details of vertical interpolation. Use SOSIE
   ctype_z_in = 'z'
   ctype_z_out = 'z'
   /
-
-
   &nhtarget
   lregout    = F
   cf_x_out   = 'initcd_origz_vosaline.nc'
@@ -285,7 +284,7 @@ It is advisable to let NEMO do the details of vertical interpolation. Use SOSIE
   cf_lsm_out = ''
   cv_lsm_out = ''
   lmout      = F
-
+  /
   &noutput
   cmethod  = 'bilin'
   cv_t_out = 'time_counter'
@@ -297,6 +296,7 @@ It is advisable to let NEMO do the details of vertical interpolation. Use SOSIE
   csource  = 'CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024'
   ctarget  = 'BoBEAS'
   /
+
 
 Similarly for ``initcd_votemper.namelist``::
 

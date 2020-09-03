@@ -197,8 +197,7 @@ and longer to deal with the data drop outs.
 
 In summary:
 
-* Obtain monthly files. (At present, PyNEMO likes to read in and process data that is
-at least a month long in order to create monthly files).
+* Obtain monthly files. (At present, PyNEMO likes to read in and process data that is at least a month long in order to create monthly files).
 
 * build PyNEMO namelist files
 

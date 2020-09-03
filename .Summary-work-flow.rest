@@ -1,6 +1,6 @@
-==============================================================================
+===================================================================================
 Setting up a Bay of Bengal and East Arabian Sea (BoBEAS) NEMO (pre)v4 configuration
-==============================================================================
+===================================================================================
 
 This page contains the original notes that Ash wrote to replicate his work. Some elements of this work have moved to their own pages in order to support python tooling:
 
@@ -260,8 +260,8 @@ variable name has to be updated for each field)*
 This format makes it somewhat easier to process with the Matlab parallel toolbox.
 
 In addition to the parent data and inputs files a number of matlab scripts are
- used (in sequence), being executed from within the appropriate parent data
-  directory % see `BoBEAS/SCRIPTS` ::
+used (in sequence), being executed from within the appropriate parent data
+directory % see `BoBEAS/SCRIPTS` ::
 
   obc_Sal.m
   obc_U.m
