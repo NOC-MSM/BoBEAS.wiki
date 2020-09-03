@@ -12,7 +12,11 @@ CMEMS Copernicus data (and, optionally, FES2014 tidal data).
 
 * Data access command::
 
-   python -m motuclient --motu http://nrt.cmems-du.eu/motu-web/Motu --service-id GLOBAL_ANALYSIS_FORECAST_PHY_001_024-TDS --product-id global-analysis-forecast-phy-001-024 --longitude-min 60 - longitude-max 110 --latitude-min 0 --latitude-max 30 --date-min "2016-01-01 12:00:00" --date-max "2016-01-02 12:00:00" --depth-min 0.493 --depth-max 5727.918000000001 --variable thetao --variable so --variable zos --variable uo --variable vo --out-dir <OUTPUT_DIRECTORY> --out-name <OUTPUT_FILENAME> --user <USERNAME> --pwd <PASSWORD>
+   python -m motuclient --motu http://nrt.cmems-du.eu/motu-web/Motu --service-id GLOBAL_ANALYSIS_FORECAST_PHY_001_024-TDS 
+    --product-id global-analysis-forecast-phy-001-024 --longitude-min 60 - longitude-max 110 --latitude-min 0 --latitude-max 30 
+    --date-min "2016-01-01 12:00:00" --date-max "2016-01-02 12:00:00" --depth-min 0.493 --depth-max 5727.918000000001
+    --variable thetao --variable so --variable zos --variable uo --variable vo --out-dir <OUTPUT_DIRECTORY> --out-name <OUTPUT_FILENAME>
+    --user <USERNAME> --pwd <PASSWORD>
 
 
 For the purposes of progress I am going to do the open bcs extraction using
